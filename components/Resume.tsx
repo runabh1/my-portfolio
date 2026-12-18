@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Section from './Section';
 
-const RESUME_URL = '/Arunabh_Resume_v3.pdf';
+const RESUME_URL = '/Cv.pdf';
 
 const Resume: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -37,7 +37,7 @@ const Resume: React.FC = () => {
             </a>
             <a
               href={RESUME_URL}
-              download="Arunabh_Bhattacharyya_Resume.pdf"
+              download="Cv.pdf"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white rounded-lg text-sm font-semibold transition-all duration-300 hover:scale-105 shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
