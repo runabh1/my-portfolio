@@ -10,7 +10,7 @@ const achievements = [
     issuer: 'Centre for Development of Advanced Computing (C-DAC)',
     description: 'Recognized as a Top 10 finalist for the Smart City 2.0 initiative with Team Sideman.',
     year: '2026',
-    url: '/images/Screenshot 2026-12-18 215611.png',
+    url: '/images/ac1.png',
   },
   {
     icon: CertificateIcon,
@@ -18,7 +18,15 @@ const achievements = [
     issuer: 'FIPI Dibrugarh University Student Chapter',
     description: 'Organized the hackathon challenge under the supervision of faculty advisors and an esteemed panel of judges.',
     year: '2026',
-    url: '/images/Screenshot 2026-12-18 215719.png',
+    url: '/images/ac2.png',
+  },
+  {
+    icon: CertificateIcon,
+    title: 'Runner-up - Tigmaminds Hackathon 2026',
+    issuer: 'Tigmaminds Guwahati',
+    description: 'Runners-up at the Tigmaminds Hackathon organised by Tigmaminds Guwahati.',
+    year: '2026',
+    url: '/images/ac3.png',
   },
   {
     icon: CertificateIcon,
