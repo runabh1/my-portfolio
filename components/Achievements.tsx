@@ -6,6 +6,22 @@ import CertificateIcon from './icons/CertificateIcon';
 const achievements = [
   {
     icon: CertificateIcon,
+    title: 'Top 10 Finalist - SUVIDHA Challenge 2026',
+    issuer: 'Centre for Development of Advanced Computing (C-DAC)',
+    description: 'Recognized as a Top 10 finalist for the Smart City 2.0 initiative with Team Sideman.',
+    year: '2026',
+    url: '/images/Screenshot 2026-12-18 215611.png',
+  },
+  {
+    icon: CertificateIcon,
+    title: 'FIPI Energy Week 2026 Hackathon',
+    issuer: 'FIPI Dibrugarh University Student Chapter',
+    description: 'Organized the hackathon challenge under the supervision of faculty advisors and an esteemed panel of judges.',
+    year: '2026',
+    url: '/images/Screenshot 2026-12-18 215719.png',
+  },
+  {
+    icon: CertificateIcon,
     title: 'Winner - GUenark SIH 1.0 Hackathon',
     issuer: 'GUenark SIH 1.0',
     year: '2025',
