@@ -2,94 +2,181 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  .animate-marquee {
-    animation: marquee 40s linear infinite;
-  }
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
 
-  @keyframes spin-slow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  .animate-spin-slow {
-    animation: spin-slow 10s linear infinite;
-  }
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+  background-color: #000;
+}
 
-  @keyframes spin-reverse-medium {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
-  }
-  .animate-spin-reverse-medium {
-    animation: spin-reverse-medium 8s linear infinite;
-  }
+/* Allow text selection inside inputs, textareas, and selectable content */
+input,
+textarea,
+.selectable {
+  user-select: text;
+}
 
-  @keyframes walk-across {
-    0% { transform: translateX(-100px) scaleX(1); }
-    49% { transform: translateX(calc(100vw - 0px)) scaleX(1); }
-    50% { transform: translateX(calc(100vw - 0px)) scaleX(-1); }
-    99% { transform: translateX(-100px) scaleX(-1); }
-    100% { transform: translateX(-100px) scaleX(1); }
-  }
-  .animate-walk-across {
-    /* Adjust the duration (e.g., 20s) to make the bot walk faster or slower */
-    animation: walk-across 20s linear infinite;
-  }
+/* Classic Windows XP Bliss Wallpaper */
+.xp-bliss-wallpaper {
+  background-image: url('/bliss.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
 
-  @keyframes walk-leg {
-    0%, 100% { transform: rotate(-25deg); }
-    50% { transform: rotate(25deg); }
-  }
-  .animate-walk-leg-1 {
-    animation: walk-leg 1s ease-in-out infinite;
-  }
-  .animate-walk-leg-2 {
-    animation: walk-leg 1s ease-in-out infinite reverse;
-  }
+/* XP Luna Titlebar */
+.xp-titlebar {
+  background: linear-gradient(
+    180deg,
+    #0997ff 0%,
+    #0053ee 8%,
+    #0050ee 40%,
+    #06f 88%,
+    #06f 93%,
+    #005bff 95%,
+    #003dd7 96%,
+    #003dd7 100%
+  );
+  border-top-left-radius: 7px;
+  border-top-right-radius: 7px;
+}
 
-  @keyframes blink {
-    0%, 50%, 100% { transform: scaleY(1); }
-    52% { transform: scaleY(0.1); }
-  }
-  .animate-blink { animation: blink 4s linear infinite; }
+.xp-titlebar-inactive {
+  background: linear-gradient(
+    180deg,
+    #9db9eb 0%,
+    #7898d8 10%,
+    #7898d8 85%,
+    #6a88c8 100%
+  );
+  border-top-left-radius: 7px;
+  border-top-right-radius: 7px;
+}
 
-  @keyframes counter-flip {
-    0%, 49.9% { transform: scaleX(1); }
-    50%, 100% { transform: scaleX(-1); }
-  }
-  .animate-counter-flip {
-    animation: counter-flip 20s linear infinite;
-  }
+/* XP Window Frame */
+.xp-window {
+  border: 3px solid #0054e3;
+  border-top-width: 0;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  background-color: #ece9d8;
+}
 
-  @keyframes body-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
-  }
-  .animate-body-bob {
-    animation: body-bob 1s ease-in-out infinite;
-  }
+.xp-window-inactive {
+  border-color: #7898d8;
+}
 
-  @keyframes jump {
-    0%   { transform: translateY(0) scaleY(1); }
-    15%  { transform: translateY(5px) scaleY(0.9); } /* Squash for anticipation */
-    40%  { transform: translateY(-45px) scaleY(1.1); } /* Jump and stretch */
-    60%  { transform: translateY(-50px) scaleY(1); } /* Apex */
-  }
-  .animate-jump {
-    animation: jump 0.8s ease-out;
-  }
+/* XP Taskbar */
+.xp-taskbar {
+  background: linear-gradient(
+    180deg,
+    #3168d5 0%,
+    #4993e6 3%,
+    #245dda 10%,
+    #2258d5 90%,
+    #1941a5 100%
+  );
+  border-top: 1px solid #3c7fb1;
+}
 
-  @keyframes soft-pulse {
-    50% { opacity: 0.6; }
+/* XP Start Button */
+.xp-start-btn {
+  background: linear-gradient(
+    180deg,
+    #3c9a3c 0%,
+    #52b852 10%,
+    #399639 50%,
+    #2f832f 90%,
+    #1e641e 100%
+  );
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 2px 0 4px rgba(0, 0, 0, 0.35);
+}
+
+.xp-start-btn:hover {
+  filter: brightness(1.08);
+}
+
+.xp-start-btn:active {
+  filter: brightness(0.92);
+}
+
+/* XP System Tray */
+.xp-tray {
+  background: linear-gradient(
+    180deg,
+    #1290e8 0%,
+    #199cf0 10%,
+    #0e80d5 90%,
+    #0b67b2 100%
+  );
+  border-left: 1px solid #103a7d;
+  box-shadow: inset 1px 0 2px rgba(255, 255, 255, 0.25);
+}
+
+/* XP Taskbar Tab */
+.xp-tab {
+  background: linear-gradient(180deg, #3c81f3 0%, #2a6de3 50%, #1d57c9 100%);
+  border: 1px solid #1644a3;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.xp-tab-active {
+  background: linear-gradient(180deg, #1948a8 0%, #1d52bd 50%, #2561d4 100%);
+  border: 1px solid #0f2f75;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* XP Explorer Left Sidebar */
+.xp-explorer-sidebar {
+  background: linear-gradient(180deg, #7aa1e6 0%, #6375d6 100%);
+}
+
+.xp-task-pane-header {
+  background: linear-gradient(90deg, #ffffff 0%, #c6d5f7 100%);
+  color: #215dc6;
+}
+
+.xp-task-pane-body {
+  background: #d6dff7;
+  color: #215dc6;
+}
+
+/* Boot Loading Bar Animation */
+@keyframes xpBootScroll {
+  0% {
+    transform: translateX(-60px);
   }
-  .animate-soft-pulse {
-    animation: soft-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  100% {
+    transform: translateX(220px);
   }
+}
+
+.xp-boot-bar {
+  animation: xpBootScroll 1.6s linear infinite;
+}
+
+/* Custom XP Scrollbar */
+::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1efe2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #d6e2f8 0%, #b5c9f0 100%);
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
 }
